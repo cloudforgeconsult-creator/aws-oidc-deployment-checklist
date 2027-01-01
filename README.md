@@ -17,6 +17,16 @@ Use the AWS credentials action with the intended role ARN and region. Review the
 ## 5. Validate and maintain
 Test in a non-production account first. Verify the assumed identity and required access, and check that unintended contexts are denied. Review CloudTrail for role use. Do not print tokens or temporary credentials in logs. Revisit trust and permissions when repositories, branches, environments, or deployment needs change.
 
+## Validation scenarios
+
+In a non-production account, run from the intended branch or environment and verify the returned AWS account and role identity. Exercise the minimum deployment actions and confirm an unrelated action is denied.
+
+For a negative test, try an unintended branch or environment and confirm role assumption is denied. Do not broaden the trust policy just to make a test pass.
+
+If assumption fails, check the role ARN, audience and subject conditions. A job using a GitHub environment has a different subject format from a branch-based job; verify the expected format and environment protection rules against the reference below. Check that the job has id-token: write permission.
+
+Review CloudTrail role-assumption events during testing. Never print the OIDC token or temporary credentials in logs.
+
 ## Reference
 GitHub Docs: Configuring OpenID Connect in Amazon Web Services
 https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws

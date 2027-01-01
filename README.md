@@ -30,3 +30,13 @@ Review CloudTrail role-assumption events during testing. Never print the OIDC to
 ## Reference
 GitHub Docs: Configuring OpenID Connect in Amazon Web Services
 https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws
+
+## Further reading
+
+[Troubleshooting role assumption](docs/oidc-troubleshooting.md) — identify token, STS, and AWS access failures.
+
+[OIDC trust claims](https://github.com/cloudforgeconsult-creator/aws-oidc-deployment-checklist/discussions/2): constrain the audience and subject to the intended repository and deployment context. Environment-based jobs use a different subject format from branch-based jobs.
+
+[`id-token: write`](https://github.com/cloudforgeconsult-creator/aws-oidc-deployment-checklist/discussions/3) lets the job request an OIDC token; it does not itself grant AWS permissions. The role trust and permission policies still control access.
+
+[Test the trust boundary](https://github.com/cloudforgeconsult-creator/aws-oidc-deployment-checklist/discussions/4) in a non-production account with both an intended context and an unintended one. Verify the assumed identity, expected permissions, and denial of the unintended context.
